@@ -173,7 +173,7 @@ class SheetsReadModel implements DailySheet {
 
     private void insertAsReturnedWithCheckedOutEventMissing(BookReturned event) {
         sheets.update("INSERT INTO checkouts_sheet " +
-                        "(id, book_id, status, checkout_event_id, checked_out_by_patron_id, checked_out_at, checked_out_till, returned_at) VALUES " +
+                        "(id, book_id, status, checkout_event_id, checked_out_by_patron_id, checked_out_at, checkout_till, returned_at) VALUES " +
                         "(NEXT VALUE FOR checkouts_sheet_seq, ?, ?, ?, ?, null, null, ?)",
                 event.getBookId(),
                 "CHECKEDOUT",
